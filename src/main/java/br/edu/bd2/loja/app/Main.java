@@ -26,6 +26,10 @@ public class Main {
                 }
                 JPAUtil.fechar();
                 break;
+            case "etl":
+                System.out.println(new br.edu.bd2.loja.dao.EtlDAO().executar());
+                JPAUtil.fechar();
+                break;
             case "ddl":
                 String destino = args.length > 1 ? args[1] : "sql/01_ddl_oltp.sql";
                 JPAUtil.gerarDDL(destino);

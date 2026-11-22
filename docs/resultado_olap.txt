@@ -1,0 +1,284 @@
+=== ROLL-UP 1: receita liquida por ano > trimestre > mes, com subtotais ===
+ ano  | trimestre | mes | receita_liquida 
+------+-----------+-----+-----------------
+ 2024 |         4 |  11 |       127490.85
+ 2024 |         4 |  12 |       128537.80
+ 2024 |         4 |     |       256028.65
+ 2024 |           |     |       256028.65
+ 2025 |         1 |   1 |        74829.50
+ 2025 |         1 |   2 |        67143.66
+ 2025 |         1 |   3 |       154162.31
+ 2025 |         1 |     |       296135.47
+ 2025 |         2 |   4 |       147341.90
+ 2025 |         2 |   5 |       162249.10
+ 2025 |         2 |   6 |       140496.97
+ 2025 |         2 |     |       450087.97
+ 2025 |         3 |   7 |       146558.55
+ 2025 |         3 |   8 |       205000.30
+ 2025 |         3 |   9 |       231675.85
+ 2025 |         3 |     |       583234.70
+ 2025 |         4 |  10 |       276037.56
+ 2025 |         4 |  11 |       591944.40
+ 2025 |         4 |  12 |       522720.76
+ 2025 |         4 |     |      1390702.72
+ 2025 |           |     |      2720160.86
+ 2026 |         1 |   1 |       305426.40
+ 2026 |         1 |   2 |       241609.40
+ 2026 |         1 |   3 |       486050.76
+ 2026 |         1 |     |      1033086.56
+ 2026 |         2 |   4 |       463067.11
+ 2026 |         2 |   5 |       585481.61
+ 2026 |         2 |   6 |       521811.98
+ 2026 |         2 |     |      1570360.70
+ 2026 |         3 |   7 |       700302.74
+ 2026 |         3 |   8 |       759283.27
+ 2026 |         3 |   9 |       826538.36
+ 2026 |         3 |     |      2286124.37
+ 2026 |         4 |  10 |       859610.09
+ 2026 |         4 |     |       859610.09
+ 2026 |           |     |      5749181.72
+      |           |     |      8725371.23
+(37 rows)
+
+=== ROLL-UP 2: receita liquida por departamento > categoria, com subtotais ===
+       departamento       |        categoria        | receita_liquida | unidades 
+--------------------------+-------------------------+-----------------+----------
+ Celulares e Telefonia    | Acessórios para celular |        43039.81 |      465
+ Celulares e Telefonia    | Smartphones             |       943065.40 |      367
+ Celulares e Telefonia    | Smartwatches            |       418941.90 |      281
+ Celulares e Telefonia    |                         |      1405047.11 |     1113
+ Games e Casa Inteligente | Casa inteligente        |        75083.23 |      236
+ Games e Casa Inteligente | Consoles e Games        |       511469.25 |      254
+ Games e Casa Inteligente |                         |       586552.48 |      490
+ Informática              | Armazenamento           |       141518.41 |      411
+ Informática              | Monitores               |       729253.30 |      545
+ Informática              | Notebooks               |      4524781.20 |     1043
+ Informática              | Periféricos             |       242116.28 |      846
+ Informática              |                         |      5637669.19 |     2845
+ Áudio e Vídeo            | Caixas de som           |       274876.05 |      319
+ Áudio e Vídeo            | Fones de ouvido         |       244125.35 |      298
+ Áudio e Vídeo            | Smart TVs               |       577101.05 |      243
+ Áudio e Vídeo            |                         |      1096102.45 |      860
+                          |                         |      8725371.23 |     5308
+(17 rows)
+
+=== DRILL-DOWN 1: de ano para trimestres de 2025 ===
+ trimestre | receita_liquida 
+-----------+-----------------
+         1 |       296135.47
+         2 |       450087.97
+         3 |       583234.70
+         4 |      1390702.72
+(4 rows)
+
+=== DRILL-DOWN 2: do 4o trimestre de 2025 para os meses e dias da semana ===
+ mes | nome_mes |  dia_semana   | receita_liquida | pedidos 
+-----+----------+---------------+-----------------+---------
+  10 | Outubro  | Quinta-feira  |        67227.50 |      14
+  10 | Outubro  | Quarta-feira  |        48387.91 |       8
+  10 | Outubro  | Sábado        |        43289.95 |      12
+  10 | Outubro  | Sexta-feira   |        42872.65 |      14
+  10 | Outubro  | Domingo       |        34380.25 |       8
+  10 | Outubro  | Terça-feira   |        24591.15 |       9
+  10 | Outubro  | Segunda-feira |        15288.15 |       5
+  11 | Novembro | Domingo       |       100625.31 |      30
+  11 | Novembro | Sexta-feira   |        91793.61 |      28
+  11 | Novembro | Terça-feira   |        90132.93 |      24
+  11 | Novembro | Quinta-feira  |        89110.26 |      25
+  11 | Novembro | Sábado        |        77400.09 |      29
+  11 | Novembro | Quarta-feira  |        75120.84 |      20
+  11 | Novembro | Segunda-feira |        67761.36 |      20
+  12 | Dezembro | Segunda-feira |       108250.56 |      26
+  12 | Dezembro | Quinta-feira  |        87720.75 |      19
+  12 | Dezembro | Terça-feira   |        75726.20 |      22
+  12 | Dezembro | Domingo       |        69118.10 |      20
+  12 | Dezembro | Quarta-feira  |        66044.85 |      16
+  12 | Dezembro | Sexta-feira   |        62486.00 |      25
+  12 | Dezembro | Sábado        |        53374.30 |      16
+(21 rows)
+
+=== SLICE 1: apenas o ano de 2025, receita por departamento ===
+       departamento       | receita_liquida 
+--------------------------+-----------------
+ Informática              |      1731829.00
+ Celulares e Telefonia    |       428427.91
+ Áudio e Vídeo            |       335453.85
+ Games e Casa Inteligente |       224450.10
+(4 rows)
+
+=== SLICE 2: apenas a loja CD Sao Paulo, receita por categoria ===
+        categoria        | receita_liquida | unidades 
+-------------------------+-----------------+----------
+ Notebooks               |      1224248.20 |      283
+ Smartphones             |       294024.45 |      118
+ Monitores               |       172486.70 |      127
+ Consoles e Games        |       130210.05 |       71
+ Smartwatches            |       129153.80 |       75
+ Smart TVs               |       117021.85 |       54
+ Caixas de som           |        67942.85 |       82
+ Periféricos             |        65605.54 |      242
+ Fones de ouvido         |        50339.95 |       70
+ Armazenamento           |        39902.03 |      117
+ Casa inteligente        |        19752.91 |       63
+ Acessórios para celular |        10432.96 |      128
+(12 rows)
+
+=== DICE 1: 2025-2026, Celulares e Informatica, lojas de SP e RJ, por trimestre ===
+ ano  | trimestre |     departamento      | estado | receita_liquida 
+------+-----------+-----------------------+--------+-----------------
+ 2025 |         1 | Celulares e Telefonia | RJ     |         5329.15
+ 2025 |         1 | Celulares e Telefonia | SP     |        10657.15
+ 2025 |         1 | Informática           | RJ     |        13324.20
+ 2025 |         1 | Informática           | SP     |        67828.76
+ 2025 |         2 | Celulares e Telefonia | RJ     |        28144.31
+ 2025 |         2 | Celulares e Telefonia | SP     |        21420.25
+ 2025 |         2 | Informática           | RJ     |        20258.11
+ 2025 |         2 | Informática           | SP     |        72946.00
+ 2025 |         3 | Celulares e Telefonia | RJ     |        21108.70
+ 2025 |         3 | Celulares e Telefonia | SP     |        35725.65
+ 2025 |         3 | Informática           | RJ     |        52981.85
+ 2025 |         3 | Informática           | SP     |       107565.80
+ 2025 |         4 | Celulares e Telefonia | RJ     |        17719.60
+ 2025 |         4 | Celulares e Telefonia | SP     |        62737.77
+ 2025 |         4 | Informática           | RJ     |       153116.05
+ 2025 |         4 | Informática           | SP     |       204557.74
+ 2026 |         1 | Celulares e Telefonia | RJ     |        21425.25
+ 2026 |         1 | Celulares e Telefonia | SP     |        62925.25
+ 2026 |         1 | Informática           | RJ     |       114234.40
+ 2026 |         1 | Informática           | SP     |       191591.80
+ 2026 |         2 | Celulares e Telefonia | RJ     |        34889.40
+ 2026 |         2 | Celulares e Telefonia | SP     |        77330.76
+ 2026 |         2 | Informática           | RJ     |       136860.45
+ 2026 |         2 | Informática           | SP     |       241553.41
+ 2026 |         3 | Celulares e Telefonia | RJ     |        37811.10
+ 2026 |         3 | Celulares e Telefonia | SP     |       119051.63
+ 2026 |         3 | Informática           | RJ     |       207374.55
+ 2026 |         3 | Informática           | SP     |       401866.80
+ 2026 |         4 | Celulares e Telefonia | RJ     |        20178.90
+ 2026 |         4 | Celulares e Telefonia | SP     |        30717.45
+ 2026 |         4 | Informática           | RJ     |        46016.75
+ 2026 |         4 | Informática           | SP     |       186134.46
+(32 rows)
+
+=== DICE 2: Smartphones e Notebooks pagos com PIX ou cartao de credito, por semestre ===
+ ano  | semestre |  categoria  |     forma      | receita_liquida | unidades 
+------+----------+-------------+----------------+-----------------+----------
+ 2024 |        2 | Notebooks   | CARTAO_CREDITO |        75132.00 |       19
+ 2024 |        2 | Notebooks   | PIX            |        15590.30 |        5
+ 2024 |        2 | Smartphones | CARTAO_CREDITO |        15755.30 |        5
+ 2025 |        1 | Notebooks   | CARTAO_CREDITO |       143468.00 |       32
+ 2025 |        1 | Notebooks   | PIX            |        96215.05 |       21
+ 2025 |        1 | Smartphones | CARTAO_CREDITO |        43284.00 |       16
+ 2025 |        1 | Smartphones | PIX            |        22318.35 |        7
+ 2025 |        2 | Notebooks   | CARTAO_CREDITO |       505716.40 |      117
+ 2025 |        2 | Notebooks   | PIX            |       264646.70 |       68
+ 2025 |        2 | Smartphones | CARTAO_CREDITO |        92571.40 |       40
+ 2025 |        2 | Smartphones | PIX            |        47162.25 |       19
+ 2026 |        1 | Notebooks   | CARTAO_CREDITO |       507777.00 |      123
+ 2026 |        1 | Notebooks   | PIX            |       435671.90 |       98
+ 2026 |        1 | Smartphones | CARTAO_CREDITO |       146544.00 |       56
+ 2026 |        1 | Smartphones | PIX            |        71605.30 |       26
+ 2026 |        2 | Notebooks   | CARTAO_CREDITO |       851111.00 |      189
+ 2026 |        2 | Notebooks   | PIX            |       516971.95 |      119
+ 2026 |        2 | Smartphones | CARTAO_CREDITO |       112857.00 |       43
+ 2026 |        2 | Smartphones | PIX            |       104650.10 |       42
+(19 rows)
+
+=== PIVOT 1: departamentos nas linhas x trimestres de 2025 nas colunas ===
+       departamento       |    T1     |    T2     |    T3     |    T4     |   total    
+--------------------------+-----------+-----------+-----------+-----------+------------
+ Informática              | 184585.01 | 259220.16 | 360703.40 | 927320.43 | 1731829.00
+ Celulares e Telefonia    |  50592.96 |  76426.81 | 104155.05 | 197253.09 |  428427.91
+ Áudio e Vídeo            |  32665.75 |  73026.90 |  82824.65 | 146936.55 |  335453.85
+ Games e Casa Inteligente |  28291.75 |  41414.10 |  35551.60 | 119192.65 |  224450.10
+(4 rows)
+
+=== PIVOT 2: formas de pagamento nas linhas x anos nas colunas (pedidos distintos) ===
+     forma      | 2024 | 2025 | 2026 | total 
+----------------+------+------+------+-------
+ CARTAO_CREDITO |   31 |  360 |  690 |  1081
+ PIX            |   13 |  215 |  473 |   701
+ BOLETO         |   16 |  105 |  264 |   385
+ CARTAO_DEBITO  |    8 |   96 |  153 |   257
+(4 rows)
+
+=== CUBE (extra): departamento x forma de pagamento x semestre ===
+       departamento       |     forma      | semestre | receita_liquida 
+--------------------------+----------------+----------+-----------------
+ Celulares e Telefonia    | BOLETO         |        1 |        12081.50
+ Celulares e Telefonia    | BOLETO         |        2 |        52189.50
+ Celulares e Telefonia    | BOLETO         |          |        64271.00
+ Celulares e Telefonia    | CARTAO_CREDITO |        1 |        67438.10
+ Celulares e Telefonia    | CARTAO_CREDITO |        2 |       132784.37
+ Celulares e Telefonia    | CARTAO_CREDITO |          |       200222.47
+ Celulares e Telefonia    | CARTAO_DEBITO  |        1 |        14468.80
+ Celulares e Telefonia    | CARTAO_DEBITO  |        2 |        42006.62
+ Celulares e Telefonia    | CARTAO_DEBITO  |          |        56475.42
+ Celulares e Telefonia    | PIX            |        1 |        33031.37
+ Celulares e Telefonia    | PIX            |        2 |        74427.65
+ Celulares e Telefonia    | PIX            |          |       107459.02
+ Celulares e Telefonia    |                |        1 |       127019.77
+ Celulares e Telefonia    |                |        2 |       301408.14
+ Celulares e Telefonia    |                |          |       428427.91
+ Games e Casa Inteligente | BOLETO         |        1 |        11619.00
+ Games e Casa Inteligente | BOLETO         |        2 |        13415.70
+ Games e Casa Inteligente | BOLETO         |          |        25034.70
+ Games e Casa Inteligente | CARTAO_CREDITO |        1 |        37380.50
+ Games e Casa Inteligente | CARTAO_CREDITO |        2 |        60041.20
+ Games e Casa Inteligente | CARTAO_CREDITO |          |        97421.70
+ Games e Casa Inteligente | CARTAO_DEBITO  |        1 |        13495.00
+ Games e Casa Inteligente | CARTAO_DEBITO  |        2 |        35141.10
+ Games e Casa Inteligente | CARTAO_DEBITO  |          |        48636.10
+ Games e Casa Inteligente | PIX            |        1 |         7211.35
+ Games e Casa Inteligente | PIX            |        2 |        46146.25
+ Games e Casa Inteligente | PIX            |          |        53357.60
+ Games e Casa Inteligente |                |        1 |        69705.85
+ Games e Casa Inteligente |                |        2 |       154744.25
+ Games e Casa Inteligente |                |          |       224450.10
+ Informática              | BOLETO         |        1 |        80599.80
+ Informática              | BOLETO         |        2 |       152974.44
+ Informática              | BOLETO         |          |       233574.24
+ Informática              | CARTAO_CREDITO |        1 |       193577.50
+ Informática              | CARTAO_CREDITO |        2 |       633848.20
+ Informática              | CARTAO_CREDITO |          |       827425.70
+ Informática              | CARTAO_DEBITO  |        1 |        41012.80
+ Informática              | CARTAO_DEBITO  |        2 |       147678.01
+ Informática              | CARTAO_DEBITO  |          |       188690.81
+ Informática              | PIX            |        1 |       128615.07
+ Informática              | PIX            |        2 |       353523.18
+ Informática              | PIX            |          |       482138.25
+ Informática              |                |        1 |       443805.17
+ Informática              |                |        2 |      1288023.83
+ Informática              |                |          |      1731829.00
+ Áudio e Vídeo            | BOLETO         |        1 |        10452.00
+ Áudio e Vídeo            | BOLETO         |        2 |        38138.00
+ Áudio e Vídeo            | BOLETO         |          |        48590.00
+ Áudio e Vídeo            | CARTAO_CREDITO |        1 |        72004.00
+ Áudio e Vídeo            | CARTAO_CREDITO |        2 |        92132.50
+ Áudio e Vídeo            | CARTAO_CREDITO |          |       164136.50
+ Áudio e Vídeo            | CARTAO_DEBITO  |        1 |        10671.00
+ Áudio e Vídeo            | CARTAO_DEBITO  |        2 |        22878.30
+ Áudio e Vídeo            | CARTAO_DEBITO  |          |        33549.30
+ Áudio e Vídeo            | PIX            |        1 |        12565.65
+ Áudio e Vídeo            | PIX            |        2 |        76612.40
+ Áudio e Vídeo            | PIX            |          |        89178.05
+ Áudio e Vídeo            |                |        1 |       105692.65
+ Áudio e Vídeo            |                |        2 |       229761.20
+ Áudio e Vídeo            |                |          |       335453.85
+                          | BOLETO         |        1 |       114752.30
+                          | BOLETO         |        2 |       256717.64
+                          | BOLETO         |          |       371469.94
+                          | CARTAO_CREDITO |        1 |       370400.10
+                          | CARTAO_CREDITO |        2 |       918806.27
+                          | CARTAO_CREDITO |          |      1289206.37
+                          | CARTAO_DEBITO  |        1 |        79647.60
+                          | CARTAO_DEBITO  |        2 |       247704.03
+                          | CARTAO_DEBITO  |          |       327351.63
+                          | PIX            |        1 |       181423.44
+                          | PIX            |        2 |       550709.48
+                          | PIX            |          |       732132.92
+                          |                |        1 |       746223.44
+                          |                |        2 |      1973937.42
+                          |                |          |      2720160.86
+(75 rows)
+

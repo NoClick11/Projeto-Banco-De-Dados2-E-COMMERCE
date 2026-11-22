@@ -60,7 +60,8 @@ public class ProdutoResource {
         Produto p = existente(id);
         dto.aplicarEm(p);
         p.setCategoria(categoria(dto.categoriaId));
-        return ProdutoDTO.de(dao.atualizar(p));
+        dao.atualizar(p);
+        return ProdutoDTO.de(existente(id));
     }
 
     @DELETE

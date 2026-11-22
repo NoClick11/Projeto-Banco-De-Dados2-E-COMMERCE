@@ -1,0 +1,23 @@
+antecedente,consequente,suporte,confianca,lift
+Smart TVs,Caixas de som,0.022690,0.243363,2.3980
+Caixas de som,Smart TVs,0.022690,0.223577,2.3980
+Consoles e Games,Fones de ouvido,0.019389,0.212670,2.0538
+Acessórios para celular,Smartphones,0.037129,0.258621,1.9652
+Smartphones,Acessórios para celular,0.037129,0.282132,1.9652
+Smartwatches,Acessórios para celular,0.022690,0.230126,1.6029
+Monitores,Periféricos,0.057343,0.311659,1.2030
+Periféricos,Monitores,0.057343,0.221338,1.2030
+Periféricos,Notebooks,0.117987,0.455414,1.1999
+Notebooks,Periféricos,0.117987,0.310870,1.1999
+Monitores + Notebooks,Periféricos,0.012376,0.285714,1.1028
+Smartwatches,Notebooks,0.028465,0.288703,0.7607
+Armazenamento,Notebooks,0.037541,0.284375,0.7493
+Caixas de som,Notebooks,0.027228,0.268293,0.7069
+Consoles e Games,Notebooks,0.023515,0.257919,0.6796
+Smartphones,Notebooks,0.032178,0.244514,0.6442
+Smart TVs,Notebooks,0.022690,0.243363,0.6412
+Fones de ouvido,Notebooks,0.025165,0.243028,0.6403
+Acessórios para celular,Notebooks,0.033828,0.235632,0.6208
+Monitores,Notebooks,0.043317,0.235426,0.6203
+Casa inteligente,Notebooks,0.017327,0.230769,0.6080
+Monitores + Periféricos,Notebooks,0.012376,0.215827,0.5687

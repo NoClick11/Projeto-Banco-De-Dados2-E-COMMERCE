@@ -21,6 +21,7 @@ public class ConsoleApp {
     private final PedidoDAO pedidoDAO = new PedidoDAO();
     private final ConsultaJpqlDAO jpql = new ConsultaJpqlDAO();
     private final ConsultaCriteriaDAO criteria = new ConsultaCriteriaDAO();
+    private final EtlDAO etl = new EtlDAO();
 
     public void executar() {
         while (true) {
@@ -31,6 +32,7 @@ public class ConsoleApp {
             System.out.println("4) Consultas JPQL");
             System.out.println("5) Consultas Criteria API");
             System.out.println("6) Estatísticas do banco");
+            System.out.println("7) Executar ETL (OLTP -> Data Warehouse)");
             System.out.println("0) Sair");
             switch (lerTexto("Opção")) {
                 case "1": protegido(this::menuClientes); break;
@@ -39,6 +41,7 @@ public class ConsoleApp {
                 case "4": protegido(this::menuJpql); break;
                 case "5": protegido(this::menuCriteria); break;
                 case "6": protegido(this::estatisticas); break;
+                case "7": protegido(this::executarEtl); break;
                 case "0": return;
                 default: System.out.println("Opção inválida.");
             }
@@ -268,6 +271,14 @@ public class ConsoleApp {
                 }
                 break;
             default: System.out.println("Opção inválida.");
+        }
+    }
+
+    private void executarEtl() {
+        System.out.println(etl.executar());
+        System.out.printf("%-26s %-28s %10s %10s%n", "ETAPA", "TABELA", "ANTES", "DEPOIS");
+        for (Object[] r : etl.logUltimaExecucao()) {
+            System.out.printf("%-26s %-28s %10s %10s%n", r[0], r[1], r[2], r[3]);
         }
     }
 

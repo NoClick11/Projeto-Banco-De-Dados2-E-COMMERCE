@@ -1,0 +1,21 @@
+Pedidos (cestas): 2424 | com 1 item distinto: 1127 | com 2 ou mais: 1297
+Parametros: item=categoria suporte_minimo=0.01 confianca_minima=0.2 tamanho_maximo=3
+Itemsets frequentes: 52 | regras geradas: 22
+
+antecedente                                      -> consequente                   suporte  confianca    lift
+Smart TVs                                        -> Caixas de som                  0.0227     0.2434    2.40
+Caixas de som                                    -> Smart TVs                      0.0227     0.2236    2.40
+Consoles e Games                                 -> Fones de ouvido                0.0194     0.2127    2.05
+Acessórios para celular                          -> Smartphones                    0.0371     0.2586    1.97
+Smartphones                                      -> Acessórios para celular        0.0371     0.2821    1.97
+Smartwatches                                     -> Acessórios para celular        0.0227     0.2301    1.60
+Monitores                                        -> Periféricos                    0.0573     0.3117    1.20
+Periféricos                                      -> Monitores                      0.0573     0.2213    1.20
+Periféricos                                      -> Notebooks                      0.1180     0.4554    1.20
+Notebooks                                        -> Periféricos                    0.1180     0.3109    1.20
+Monitores + Notebooks                            -> Periféricos                    0.0124     0.2857    1.10
+Smartwatches                                     -> Notebooks                      0.0285     0.2887    0.76
+Armazenamento                                    -> Notebooks                      0.0375     0.2844    0.75
+Caixas de som                                    -> Notebooks                      0.0272     0.2683    0.71
+
+Regras gravadas em mineracao/regras_categoria.csv
